@@ -1,0 +1,51 @@
+{
+    "name": "unloc/wp-cli-all-sites",
+    "description": "Run any WP-CLI command across all sites in a multisite network",
+    "type": "wp-cli-package",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "David Beentjes",
+            "email": "david@unloc.nl"
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": ">=8.2",
+        "wp-cli/wp-cli": "^2.5"
+    },
+    "require-dev": {
+        "wp-cli/entity-command": "^2",
+        "wp-cli/wp-cli-tests": "^5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Unloc\\WpCliAllSites\\": "src/"
+        },
+        "files": [
+            "bootstrap.php"
+        ]
+    },
+    "config": {
+        "process-timeout": 7200,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "johnpbloch/wordpress-core-installer": true,
+            "phpstan/extension-installer": true
+        }
+    },
+    "scripts": {
+        "behat": "run-behat-tests",
+        "behat-rerun": "rerun-behat-tests",
+        "prepare-tests": "install-package-tests",
+        "test": [
+            "@behat"
+        ]
+    },
+    "extra": {
+        "commands": [
+            "bootstrap.php"
+        ]
+    }
+}
