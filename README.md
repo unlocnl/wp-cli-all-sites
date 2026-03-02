@@ -2,6 +2,8 @@
 
 Run any WP-CLI command across every site in a WordPress multisite network.
 
+No more piping `wp site list` through `xargs`. Just add `--all-sites` to any command and it runs on every site in the network, with progress tracking, error handling, and site exclusion built in.
+
 ## Requirements
 
 - PHP 8.2+
@@ -11,6 +13,10 @@ Run any WP-CLI command across every site in a WordPress multisite network.
 ## Installation
 
     wp package install unloc/wp-cli-all-sites
+
+WP-CLI versions before 2.13 cannot resolve Packagist packages due to a bug in `package-command`. Use the git URL instead:
+
+    wp package install https://github.com/unlocnl/wp-cli-all-sites.git
 
 ## Usage
 
